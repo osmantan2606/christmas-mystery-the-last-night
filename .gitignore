@@ -1,0 +1,10 @@
+﻿game/cache/
+game/saves/
+*.rpyc
+*.rpymc
+*.rpyb
+log.txt
+traceback.txt
+errors.txt
+__pycache__/
+Thumbs.db
