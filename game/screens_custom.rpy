@@ -384,20 +384,32 @@ screen room_exploration():
                         padding (10, 7)
                         background Solid("#141524EC")
 
-                        vbox:
-                            spacing 2
-                            text _("✦ Thomas'ın Süsü (1986)"):
-                                size 14
-                                bold True
-                                color "#F4EFE6"
-                            if thomas_ornament_seen:
-                                text _("Hatıra incelendi ✓"):
-                                    size 12
-                                    color "#8FD19E"
-                            else:
-                                text _("Yılbaşı ağacını incele ▸"):
-                                    size 12
-                                    color "#F0C97A"
+                        hbox:
+                            spacing 10
+                            yalign 0.5
+
+                            frame:
+                                xsize 48
+                                ysize 48
+                                padding (2, 2)
+                                background Solid("#1D1F33")
+                                add Transform("images/clues/clue_thomas_on.png", xysize=(44, 44), fit="contain", nearest=True) xalign 0.5 yalign 0.5
+
+                            vbox:
+                                yalign 0.5
+                                spacing 2
+                                text _("✦ Thomas'ın Süsü (1986)"):
+                                    size 14
+                                    bold True
+                                    color "#F4EFE6"
+                                if thomas_ornament_seen:
+                                    text _("Hatıra incelendi ✓"):
+                                        size 12
+                                        color "#8FD19E"
+                                else:
+                                    text _("Yılbaşı ağacını incele ▸"):
+                                        size 12
+                                        color "#F0C97A"
 
             text "◆":
                 xalign 0.5

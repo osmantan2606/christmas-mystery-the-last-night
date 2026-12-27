@@ -140,13 +140,19 @@ label inspect_thomas_ornament:
     $ stop_skipping()
     if not thomas_ornament_seen:
         $ play_sfx_safe("paper_rustle.ogg", volume=0.6)
-        "Salonun köşesindeki yılbaşı ağacının en alt dallarından birinde, diğer parlak süslerin arkasında gizlenmiş eski bir cam süs asılı duruyor."
-        devin "Üzerinde ince, özenli bir el yazısıyla tek bir satır kazılı: {b}'Thomas, 31.12.1986'{/b}..."
+        show clue_thomas_on at center_ornament with dissolve
+        "Salonun köşesindeki yılbaşı ağacının dalları arasında, kırmızı kurdeleyle asılmış eski bir pirinç madalyon süs duruyor. Ön yüzünde gülümseyen genç bir çocuğun siyah-beyaz fotoğrafı var."
+        hide clue_thomas_on
+        show clue_thomas_arka at center_ornament with dissolve
+        devin "Süsü çevirince arka yüzünde özenle kazınmış tek bir satır görünüyor: {b}'Thomas, 31.12.1986'{/b}..."
         devin "On iki yıl önce, tam bir yılbaşı gecesi fabrika yangınında ölen on yedi yaşındaki çocuğun adı. Margaret her yılbaşı gecesi oğlunun hatırasını bu ağaca sessizce asmış."
         "Süs, şöminenin sıcak ışığında hafifçe parlıyor; sanki o gece kilitli kalan kapının sessiz tanığı gibi."
+        hide clue_thomas_arka with dissolve
         $ thomas_ornament_seen = True
     else:
-        devin "Yılbaşı ağacının alt dalında sessizce asılı duran eski süs: {i}'Thomas, 31.12.1986'{/i}. Margaret oğlunu hiç unutmamış."
+        show clue_thomas_on at center_ornament with dissolve
+        devin "Yılbaşı ağacının dalında sessizce asılı duran eski süs — ön yüzünde Thomas'ın gülümseyen fotoğrafı, arkasında {i}'Thomas, 31.12.1986'{/i} yazılı. Margaret oğlunu hiç unutmamış."
+        hide clue_thomas_on with dissolve
 
     return
 

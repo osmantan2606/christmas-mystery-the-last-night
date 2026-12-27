@@ -49,6 +49,12 @@ image clue_iplik = Transform("images/clues/clue_iplik.png", nearest=True)
 image clue_mektup = Transform("images/clues/clue_mektup.png", nearest=True)
 image clue_gecit = Transform("images/clues/clue_gecit.png", nearest=True)
 image clue_salter = Transform("images/clues/clue_salter.png", nearest=True)
+image clue_thomas_on = Transform("images/clues/clue_thomas_on.png", xysize=(360, 360), fit="contain", nearest=True)
+image clue_thomas_arka = Transform("images/clues/clue_thomas_arka.png", xysize=(360, 360), fit="contain", nearest=True)
+
+transform center_ornament:
+    xalign 0.5
+    ypos 72
 
 ## Arayüz Pixel-Art İkonları (game/images/ui/)
 image ui_snowflake = Transform("images/ui/icon_snowflake.png", nearest=True)
