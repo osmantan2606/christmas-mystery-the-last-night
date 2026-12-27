@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <title>Christmas Mystery: The Last Midnight</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <link rel="manifest" href="manifest.json" crossorigin="use-credentials" />
   <link rel="icon" href="icons/icon-72x72.png" sizes="72x72" type="image/png" />
   <link rel="icon" href="icons/icon-96x96.png" sizes="96x96" type="image/png" />
@@ -48,8 +48,34 @@
       border: 0 none;
     }
 
+    #canvas, #overlayDiv {
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     #canvas {
       background: #000;
+    }
+
+    #loadingBanner {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(12, 18, 34, 0.92);
+      border: 2px solid #C89B6E;
+      color: #F2D3A2;
+      padding: 12px 22px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      text-align: center;
+      pointer-events: none;
+      z-index: 20;
+      max-width: 90vw;
     }
 
     .visible {
@@ -187,6 +213,7 @@
   <div id="overlayDiv"></div>
 
   <img id="presplash" src="web-presplash.jpg">
+  <div id="loadingBanner">Oyun yükleniyor, lütfen bekleyin... (İlk açılış 15–30 sn sürebilir)</div>
 
   <div id="ContextContainer">
     <a id="ContextButton">&#8801;</a><br />
@@ -218,6 +245,18 @@
   <script>
       // The URL to game.zip, relative to the URL of this file.
       window.gameZipURL = 'game.zip';
+
+      // Ren'Py presplash'i kaldırınca Türkçe yükleme bandını da gizle
+      (function () {
+          var obs = new MutationObserver(function () {
+              if (!document.getElementById('presplash')) {
+                  var b = document.getElementById('loadingBanner');
+                  if (b) b.remove();
+                  obs.disconnect();
+              }
+          });
+          obs.observe(document.body, { childList: true, subtree: true });
+      })();
 
       // Register the service worker.
       if (navigator.serviceWorker) {
