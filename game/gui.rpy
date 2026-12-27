@@ -1,4 +1,4 @@
-## Christmas Mystery: The Last Night — GUI Yapılandırması ve Renk Paleti
+## Christmas Mystery: The Last Midnight — GUI Yapılandırması ve Renk Paleti
 ## Tema: Koyu Gece Laciverti (#0C1222), Antik Altın Çift Çerçeve (#C89B54 / #F0C97A), Bordo (#7A1E32)
 
 init offset = -2

@@ -1,6 +1,6 @@
-# Christmas Mystery: The Last Night — Görsel & Ses Varlık Rehberi
+# Christmas Mystery: The Last Midnight — Görsel & Ses Varlık Rehberi
 
-Bu belge, **Christmas Mystery: The Last Night** (Ren'Py 8.x, `1280x720`, 16-bit pixel art) projesi için tüm görsel ve ses dosyalarının birebir dosya adlarını, boyutlarını, klasör yerleşimini, lisans takip notlarını ve oyunun internetsiz paketlenme adımlarını içerir.
+Bu belge, **Christmas Mystery: The Last Midnight** (Ren'Py 8.x, `1280x720`, 16-bit pixel art) projesi için tüm görsel ve ses dosyalarının birebir dosya adlarını, boyutlarını, klasör yerleşimini, lisans takip notlarını ve oyunun internetsiz paketlenme adımlarını içerir.
 
 > **Önemli:** Oyun tüm görselleri `nearest=True` piksel ölçekleme ile, tüm sesleri ise güvenli `renpy.loadable()` kontrolü ile yükler. İlgili klasöre **birebir aynı dosya adıyla** yeni bir görsel veya `.ogg` ses dosyası bıraktığınızda, hiçbir `.rpy` kodunu düzenlemeden oyun otomatik olarak yeni varlığı kullanır.
 
@@ -17,7 +17,7 @@ Tüm 6 karakterin yüksek kaliteli gerçek pixel-art görselleri oyuna eklenmiş
 | Dosya Adı | Durum | Mevcut Boyut | Açıklama |
 | :--- | :--- | :--- | :--- |
 | `char_devin.png` | **Eklendi (Gerçek Çizim)** | `551x1001` PNG | Dedektif Devin Vance (34, Dedektif) — fötr şapka, gözlük, kürk yakalı palto; gerçek karakter sayfasından ince gotik çerçevesiyle kırpıldı. |
-| `char_edward.png` | **Eklendi (Gerçek Şeffaf PNG)** | `720x960` RGBA | Edward (48, Malikâne Uşağı) — belden üstü şeffaf karakter çizimi. |
+| `char_edward.png` | **Eklendi (Gerçek Şeffaf PNG)** | `720x960` RGBA | Edward (48, Malikâne Uşağı) — belden üstü şeffaf karakter çizimi (kemerinde büyük gümüş halkalı anahtarlarla). |
 | `char_eleanor.png` | **Eklendi (Gerçek Şeffaf PNG)** | `720x960` RGBA | Eleanor (26, Ailenin Mirasçısı — kırmızı atkılı) — belden üstü şeffaf karakter çizimi. |
 | `char_victor.png` | **Eklendi (Gerçek Şeffaf PNG)** | `720x960` RGBA | Victor (42, Daniel'in Küçük Kardeşi) — belden üstü şeffaf karakter çizimi. |
 | `char_samuel.png` | **Eklendi (Gerçek Şeffaf PNG)** | `720x960` RGBA | Dr. Samuel (51, Aile Doktoru) — belden üstü şeffaf karakter çizimi. |
@@ -25,20 +25,21 @@ Tüm 6 karakterin yüksek kaliteli gerçek pixel-art görselleri oyuna eklenmiş
 
 > **Not:** Diyalog kutusunda konuşan karakterin portresi `SideImage` olarak sol çerçevede otomatik gösterilir (5 şeffaf şüpheli PNG'si ve Devin portresi yüz/omuz odaklı kırpılarak koyu lacivert çerçeve içinde net görünür).
 
-### 1.2. Arka Planlar — `game/images/bg/` (**8/8 TAMAMLANDI — %100 GERÇEK ÇİZİM**)
+### 1.2. Arka Planlar — `game/images/bg/` (**9/9 TAMAMLANDI — 4 Oda + Menü/Giriş/Final**)
 
-Tüm 8 arka plan **`1280x720` PNG** formatında gerçek yüksek kaliteli çizimlerle eksiksiz yerleştirilmiştir:
+Tüm 9 arka plan **`1280x720` PNG** formatında yerleştirilmiştir:
 
 | Dosya Adı | Durum | Boyut | Sahne & Hotspot Hizalama Notu |
 | :--- | :--- | :--- | :--- |
 | `bg_menu.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Altın *"Christmas Mystery: The Last Midnight"* logolu ve sol alt ahşap menü çerçeveli ana menü arka planı. |
 | `bg_giris.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Karlı gotik malikâne dış cephesi ve Dedektif Devin — açılış dış kapı sahnesi için. |
-| `bg_salon.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Aaron'ın cesedinin koltukta olduğu çalışma odası/salon. Hotspot hizalaması: sol kapı kolu (`iplik` ~ `x:265, y:390`), halıdaki kırık saat (`saat` ~ `x:390, y:540`), çelenkli kitaplık (`Thomas'ın Süsü` ~ `x:600, y:245`). |
-| `bg_salon_bos.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Cesetsiz temiz çalışma odası/salon — final yüzleşme sahnesi için. |
-| `bg_kutuphane.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Yüksek kitaplıklı, merdivenli ve yeşil lambalı kütüphane. Hotspot hizalaması: çalışma masası (`mektup` ~ `x:575, y:495`), sağ merdivenli kitaplık (`gecit` ~ `x:1030, y:380`). |
-| `bg_bahce.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Karlı malikâne bahçesi, çeşme, yılbaşı ağacı ve karda ayak izleri. Hotspot hizalaması: sol-alt ayak izleri (`salter` ~ `x:340, y:505`). |
-| `bg_final_dogru.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | *"VAKA ÇÖZÜLDÜ — GERÇEK ASLA ÖLMEZ"* final görseli (Doğru Final — *The Last Confession* + Son Söz). |
-| `bg_final_yanlis.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | *"VAKA ÇÖZÜLEMEDİ — GERÇEKLER KARANLIKTA KALDI"* final görseli (4 Yanlış Final). |
+| `bg_salon.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Salon — solda süslenmiş büyük yılbaşı ağacı (`Thomas'ın Süsü (1986)` ~ `x:310, y:370`), sağda yanan şömine ve final yüzleşme sahnesi. |
+| `bg_calisma.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Aaron'ın cesedinin masanın başında olduğu Çalışma Odası. Hotspot hizalaması: kapı kolu (`iplik` ~ `x:330, y:395`), halıdaki kırık saat (`saat` ~ `x:455, y:545`), masadaki yarım mektup (`mektup` ~ `x:650, y:455`). |
+| `bg_salon_bos.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Cesetsiz temiz çalışma odası görseli. |
+| `bg_kutuphane.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Yüksek kitaplıklı ve merdivenli kütüphane. Hotspot hizalaması: sağ merdivenli kitaplık gizli geçidi (`gecit` ~ `x:870, y:370`). |
+| `bg_bahce.png` | **Eklendi (Gerçek Çizim)** | `1280x720` | Karlı malikâne bahçesi, çeşme, yılbaşı ağacı ve karda ayak izleri. Hotspot hizalaması: sol-alt ayak izleri/şalter (`salter` ~ `x:430, y:495`). |
+| `bg_final_dogru.png` | **Eklendi (Yeni Gerçek Çizim)** | `1280x720` | Thomas'ın fotoğraflı süsü + yeni yıl sofrası: *"VAKA ÇÖZÜLDÜ — GERÇEK ASLA ÖLMEZ."* (Doğru Final + Son Söz). |
+| `bg_final_yanlis.png` | **Eklendi (Yeni Gerçek Çizim)** | `1280x720` | Şöminede yanan belgeler ve fotoğraf: *"VAKA ÇÖZÜLEMEDİ — BAZI YALANLAR SONSUZA DEK YAŞAR."* (4 Yanlış Final). |
 
 ### 1.3. İpucu İkonları — `game/images/clues/` (**5/5 TAMAMLANDI — GERÇEK ÇİZİM, ŞEFFAF RGBA**)
 
@@ -52,7 +53,7 @@ Tüm 5 ipucu ikonu gerçek yüksek kaliteli çizimlerden dış kenar BFS flood-f
 | `clue_gecit.png` | **Eklendi (Gerçek Çizim)** | `256x256` RGBA | Gizli Geçit ve Tabanca — gizli geçitte bırakılmış eski altıpatlar tabanca. |
 | `clue_salter.png` | **Eklendi (Gerçek Çizim)** | `256x256` RGBA | Eksik Topuklu Ayak İzi ve Şalter — topuğunda eksik köşe bulunan çamurlu ayak izi. |
 
-> **Durum Özeti:** Projedeki **19/19 ana görsel** (8 arka plan, 6 karakter portresi, 5 şeffaf ipucu) **%100 gerçek yüksek kaliteli pixel-art** olarak tamamlanmıştır. Ayrıca yeni oda keşif arayüzü için `game/images/ui/` altında **8 adet şeffaf RGBA pixel-art UI ikonu** (`icon_snowflake.png`, `icon_moon.png`, `icon_mansion_crest.png`, `icon_magnifier.png`, `icon_pin.png`, `icon_sofa.png`, `icon_book.png`, `icon_tree.png`) üretilip eklenmiştir.
+> **Durum Özeti:** Projedeki **20/20 ana görsel** (9 arka plan, 6 karakter portresi, 5 şeffaf ipucu) ve `game/images/ui/` altındaki **9 adet şeffaf RGBA pixel-art UI ikonu** (`icon_snowflake.png`, `icon_moon.png`, `icon_mansion_crest.png`, `icon_magnifier.png`, `icon_pin.png`, `icon_sofa.png`, `icon_desk.png`, `icon_book.png`, `icon_tree.png`) eksiksiz tamamlanmıştır.
 
 ---
 
@@ -127,7 +128,7 @@ Sound Design Pack'teki **23 ses dosyasının tamamı** (`5 BGM` + `4 Ambiyans` +
 
 ## 4. Yardımcı Geliştirme Scriptleri
 
-- `tools/generate_ui_icons.py`: Saf Python ile `game/images/ui/` altındaki 8 şeffaf pixel-art UI ikonunu üretir.
+- `tools/generate_ui_icons.py`: Saf Python ile `game/images/ui/` altındaki 9 şeffaf pixel-art UI ikonunu üretir.
 - `tools/generate_audio.py`: Saf Python (`wave`, `math`, `random`, `array`) ile Sound Design Pack'teki 23 `.wav` ses dosyasının tamamını (`5 bgm` + `4 ambience` + `14 sfx`) üretir.
 - `tools/import_real_assets.ps1`: Tüm gerçek arka planları (`1280x720` PNG), 5 şeffaf şüpheli sprite'ını (`720x960` RGBA PNG) ve 5 şeffaf ipucu görselini (`256x256` RGBA PNG) oyuna aktarır.
 - `tools/extract_real_portraits.ps1`: Dedektif Devin Vance'in gerçek karakter sayfasından (`devin_sheet.jpg`) sol büyük portreyi ince gotik çerçevesiyle kırparak `game/images/chars/char_devin.png` olarak kaydeder (5 şeffaf şüpheli PNG'sine dokunmaz).

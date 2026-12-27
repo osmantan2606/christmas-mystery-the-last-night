@@ -1,5 +1,5 @@
 # ==============================================================================
-# Christmas Mystery: The Last Night
+# Christmas Mystery: The Last Midnight
 # Şüpheli Sorgu Sahneleri (5 Şüpheli — SideImage Sol Portreli Revizyon)
 # ==============================================================================
 
@@ -28,7 +28,7 @@ label interrogate_edward:
         "Sakin sor: 'Jeneratörün arıza kaydı yok, neden sigorta atsın?'":
             devin "Evin tesisatına baktım. Jeneratörün yakın zamanda tek bir arıza kaydı bile yok. Neden tam 22.38'de sigorta atsın?"
             edward "(Kısa bir duraksamanın ardından sesini toparlar; kemerindeki büyük gümüş halkada asılı küçük anahtarlar hafifçe şıngırdar.) Kış aylarında nem ve rüzgâr eski sigortayı düşürebilir. Kayıt tutulacak bir arıza değildi."
-            devin "(Cevabı fazla pürüzsüz... Üstelik ayakkabı topukları oldukça yıpranmış görünüyor.)"
+            devin "(Cevabı fazla pürüzsüz... Sanki bunu sormamı önceden bekliyordu.)"
 
         "Agresif bastır: 'Aaron'la bu akşam ne konuştunuz, gerçeği saklama!'":
             devin "Aaron Northcutt bu gece 31 Aralık 1986 yılbaşı gecesiyle ilgili önemli bir yüzleşmeye hazırlanıyordu. Akşam sana ne söyledi, Edward?"
@@ -170,9 +170,12 @@ label interrogate_margaret:
 
     if "margaret" not in questioned_suspects:
         margaret "On iki yıldır bu evin her köşesini temizlerim, Dedektif. Duvarların arkasındaki her sesi tanırım."
+        $ play_sfx_safe("keys_jingle.ogg", volume=0.85)
+        margaret "Saat {b}22.38{/b}'de ışıklar kesildiğinde koridora en yakın kişi bendim. {b}22.40{/b} civarında kütüphane tarafından {b}Edward'ın kemerindeki büyük gümüş halkaya bağlı küçük anahtarların sesini{/b} duydum — on iki yıldır bu sesi duyuyorum. Karanlıkta yüzünü görmediğim için kesin teşhis saymam ama o sesi asla karıştırmam."
         devin "31 Aralık 1986 yangınında oğlunuz Thomas'ı kaybettiğinizi öğrendim, Margaret. Neden hâlâ Northcutt Malikânesi'nde kalıyorsunuz?"
     else:
-        margaret "Bana tekrar sormak istediğiniz bir şey mi var, Dedektif? Bu gece duyduklarım hâlâ kulaklarımda."
+        $ play_sfx_safe("keys_jingle.ogg", volume=0.85)
+        margaret "Bana tekrar sormak istediğiniz bir şey mi var, Dedektif? Saat 22.40 civarında kütüphane tarafından duyduğum Edward'ın kemerindeki büyük gümüş halkaya bağlı küçük anahtarların sesi hâlâ kulaklarımda."
 
     menu:
         "Margaret'e nasıl yaklaşacaksın?"
@@ -181,17 +184,20 @@ label interrogate_margaret:
             devin "Acınızı tahmin bile edemem, Margaret. Oğlunuzun ölümünden sorumlu olan adamın çatısı altında neden on iki yıl geçirdiniz?"
             margaret "(Ellerini önlüğünün üzerinde birleştirir, sesi kırık ama sakindir.) Thomas on yedi yaşındaydı. 1986 yılbaşından hemen önce bana bir söz vermişti: 'Anne, bir gün büyük, sıcak bir evde hiç üşümeden yeni yıla gireceğiz.'"
             margaret "O doğu kapısını kimin kilitlediğini öğrenmeden bu evden çıkamazdım. Bu evde kalmamın tek sebebi oğlumun adının bir yalanın içinde kaybolmamasıydı."
+            $ play_sfx_safe("keys_jingle.ogg", volume=0.9)
+            margaret "Ve bu gece saat {b}22.40{/b} civarında kütüphane tarafından {b}Edward'ın kemerindeki büyük gümüş halkaya bağlı küçük anahtarların sesini{/b} duydum, Dedektif. On iki yıldır bu sesi duyuyorum — yüzünü görmesem de o an jeneratör odasında değildi."
 
         "Şüpheyle sor: 'Elektrik kesintisinde kütüphane tarafından tam olarak ne duydun?'":
             devin "Saat 22.38'de ışıklar kesildiğinde koridora en yakın kişi sizdiniz, Margaret. Karanlıkta ne duydunuz?"
             $ play_sfx_safe("keys_jingle.ogg", volume=0.9)
             margaret "Saat {b}22.38{/b}'de ışıklar gitti. Hemen ardından, {b}22.40{/b} civarında kütüphane duvarının arkasından hafif bir ses ve tanıdık bir metal şıngırtısı duydum — {b}Edward'ın kemerindeki büyük gümüş halkaya bağlı küçük anahtarların sesiydi{/b}. On iki yıldır bu sesi duyuyorum."
-            margaret "Saat {b}22.43{/b}'te ışıklar geri geldi, {b}22.46{/b}'da çalışma alanına girdiğimde Bay Northcutt'ı yerde buldum. Karanlıkta kimsenin yüzünü görmediğim için bunu kesin bir teşhis saymam, Dedektif... ama o anahtar sesini asla karıştırmam."
+            margaret "Saat {b}22.43{/b}'te ışıklar geri geldi, {b}22.46{/b}'da çalışma odasına girdiğimde Bay Northcutt'ı cansız buldum. Karanlıkta kimsenin yüzünü görmediğim için bunu kesin bir teşhis saymam, Dedektif... ama o anahtar sesini asla karıştırmam."
 
         "Baskı kur: 'On iki yıllık öfke bu gece taşmış olamaz mı, Margaret?'":
             devin "Oğlunuzu elinizden alan adam her gün gözünüzün önündeydi. Karanlıkta Aaron'ı durduran siz olamaz mısınız?"
             margaret "(Gözlerini kaçırmadan doğrudan Devin'e bakar.) Öfkem vardı, Dedektif; bunu inkâr etmem. Ama benim elim kanlı değil."
-            margaret "22.38'de elektrik kesildi, 22.40'ta kütüphane yönünden o gümüş halkalı anahtar sesini duydum, 22.43'te ışıklar döndü ve 22.46'da cesedi buldum. Yüzünü görmedim diye kesin teşhis diyemem ama o sesin peşinden gidin."
+            $ play_sfx_safe("keys_jingle.ogg", volume=0.9)
+            margaret "22.38'de elektrik kesildi, {b}22.40{/b} civarında kütüphane yönünden {b}Edward'ın kemerindeki büyük gümüş halkaya bağlı küçük anahtarların sesini{/b} duydum; 22.43'te ışıklar döndü ve 22.46'da cesedi buldum. On iki yıldır bu sesi duyuyorum — yüzünü görmedim diye kesin teşhis diyemem ama o sesin peşinden gidin."
 
     $ mark_questioned("margaret")
     return

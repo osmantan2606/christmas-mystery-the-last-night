@@ -1,8 +1,8 @@
-# Christmas Mystery: The Last Night
+# Christmas Mystery: The Last Midnight
 
 **31 Aralık 1998 • Northcutt Malikânesi — 16-bit Pixel Art Dedektiflik Oyunu**
 
-![Christmas Mystery: The Last Night](game/images/bg/bg_menu.png)
+![Christmas Mystery: The Last Midnight](game/images/bg/bg_menu.png)
 
 ## Hikâye
 
@@ -14,8 +14,8 @@ Gece yarısı çanları çalmadan önce tüm kanıtları topla, şüphelileri so
 
 ## Öne Çıkan Özellikler
 
-- **3 Keşfedilebilir Oda:** Salon — Çalışma Alanı, Kütüphane ve Bahçe — Sera & Jeneratör.
-- **5 Temel Kanıt + İsteğe Bağlı Detaylar:** Olay yerinden kanıtları topla, Envanter Defteri'nde incele ve yılbaşı ağacında saklı özel hatırayı keşfet.
+- **4 Keşfedilebilir Oda:** Salon, Çalışma Odası, Kütüphane ve Bahçe — Sera & Jeneratör.
+- **5 Temel Kanıt + İsteğe Bağlı Detaylar:** Olay yerinden kanıtları topla, Envanter Defteri'nde incele ve salondaki yılbaşı ağacında saklı özel hatırayı keşfet.
 - **5 Şüpheli ve Kanıta Dayalı Sorgulamalar:** Farklı yaklaşım seçenekleri ve topladığın kanıtları doğrudan yüzlerine vurabileceğin özel sorgu dalları.
 - **5 Ayrı Final:** Suçladığın kişiye göre şekillenen 1 Doğru Final (özel *Son Söz* ile) ve 4 farklı Yanlış Final.
 - **16-bit Pixel Art & Sol Portreli Sohbet:** Özenle hazırlanmış arka planlar, şeffaf karakter portreleri, sol portreli diyalog kutusu ve özel dikey-panelli dedektif arayüzü.

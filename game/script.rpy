@@ -1,5 +1,5 @@
 # ==============================================================================
-# Christmas Mystery: The Last Night
+# Christmas Mystery: The Last Midnight
 # Ana Hikâye Akışı, Keşif Döngüsü, İpucu İncelemeleri ve 5 Final
 # ==============================================================================
 
@@ -29,17 +29,23 @@ label start:
     $ play_bgm_safe("m2_gothic_piano.ogg", fadein=1.5, fadeout=1.0, volume=0.6)
     $ play_ambience_safe("fireplace.ogg", fadein=1.2, fadeout=1.0, volume=0.35)
 
-    "Şöminede çıtırdayan ateşin kehribar ışığı, yüksek tavanlı salonun ahşap duvarlarına ve köşedeki yılbaşı ağacına uzun gölgeler düşürüyordu."
+    "Şöminede çıtırdayan ateşin kehribar ışığı, yüksek tavanlı salonun ahşap duvarlarına ve süslenmiş yılbaşı ağacına uzun gölgeler düşürüyordu."
     "Salonda beş kişi vardı — ve hiçbiri diğerinin gözlerine bakmıyordu."
 
     "Şöminenin yanında kusursuz duruşuyla dikilen, on iki yıldır bu eve hizmet eden uşak {b}Edward{/b}; koyu kırmızı atkısına sıkıca sarınmış, ailenin gergin mirasçısı yeğen {b}Eleanor Northcutt{/b}; koyu paltolu {b}Victor{/b}; gözlüğünü silen aile doktoru {b}Dr. Samuel{/b}; ve kapının yanında sessizce bekleyen hizmetçi {b}Margaret{/b}."
 
-    "Salonun çalışma köşesinde, ağır meşe masanın yanındaki koltukta Aaron Northcutt hareketsiz kalmıştı."
+    devin "Önce cesedi görmem gerekiyor. Bana çalışma odasını gösterin."
+
+    $ play_sfx_safe("footstep_wood.ogg", volume=0.8)
+    scene bg_calisma with dissolve
+    $ play_ambience_safe("clock_ticking.ogg", fadein=1.0, fadeout=0.8, volume=0.35)
+
+    "Çalışma odasına geçtik. Ağır meşe masanın yanındaki koltukta Aaron Northcutt hareketsiz kalmıştı."
     "Göğsünde tek bir kurşun yarası vardı. Pencere içeriden sıkıca kilitliydi; kapıda hiçbir zorlama izi yoktu."
 
     samuel "Saat 22.48'de nabzına baktım, Dedektif; maalesef kurtarılamazdı. Aaron vurulmuş. Dışarıdaki fırtına o kadar şiddetliydi ki silah sesi rüzgârın içinde kaybolmuş olmalı."
 
-    "Aaron'ın yana düşmüş elinin birkaç santim ötesinde, camı çatlamış altın bir cep saati parlıyordu."
+    "Aaron'ın hemen yanındaki halının üzerinde, camı çatlamış altın bir cep saati parlıyordu."
 
     $ play_sfx_safe("suspense_sting.ogg", volume=0.75)
 
@@ -50,8 +56,9 @@ label start:
     edward "İçeri döndüğümde Bay Northcutt çoktan vurulmuştu. Size elimizden gelen her yardımı göstermeye hazırız."
     devin "Anlıyorum, Edward. Destek ekibi gece yarısı ulaşana kadar kimse malikâneden ayrılmasın. Her odayı tek tek inceleyeceğim ve beşinizle de ayrı ayrı konuşacağım."
 
-    devin "(On iki yıl önce, tam 31 Aralık 1986 yılbaşı gecesi başlayan bir hikâye bu geceye uzanıyor gibi. Tüm temel kanıtları toplamalı, ifadelerdeki çelişkileri yakalamalı ve gece yarısı gelmeden katili ortaya çıkarmalıyım.)"
+    devin "(On iki yıl önce, tam 31 Aralık 1986 yılbaşı gecesi başlayan bir hikâye bu geceye uzanıyor gibi. Tüm temel kanıtları toplamalı, beş şüphelinin de ifadesini almalı ve gece yarısı gelmeden katili ortaya çıkarmalıyım.)"
 
+    $ current_room = "calisma"
     jump exploration_loop
 
 
@@ -66,6 +73,8 @@ label exploration_loop:
         if needs_room_refresh:
             if current_room == "salon":
                 scene bg_salon with dissolve
+            elif current_room == "calisma":
+                scene bg_calisma with dissolve
             elif current_room == "kutuphane":
                 scene bg_kutuphane with dissolve
             elif current_room == "bahce":
@@ -172,14 +181,14 @@ label inspect_clue(cid):
     elif cid == "mektup":
         if "mektup" not in collected_clues:
             $ play_sfx_safe("paper_rustle.ogg", volume=0.9)
-            devin "Kütüphane tarafındaki çalışma belgelerinin arasında, Aaron'ın el yazısıyla yazılmış yarım kalmış bir mektup buldum. Doğrudan Edward'a hitap ediyor:"
+            devin "Çalışma masasının üzerindeki evrakların arasında, Aaron'ın el yazısıyla yazılmış yarım kalmış bir mektup buldum. Doğrudan Edward'a hitap ediyor:"
             $ play_sfx_safe("clue_important.ogg", volume=0.9)
             "{i}'Bu gece o kapının hesabını vereceksin. Her şeyi anlatacağım. Eğer susarsan, bütün emirleri kendi başına verdiğini söyleyeceğim.'{/i}"
             devin "Mürekkepli satırlar yarıda kalmış. Aaron 31 Aralık 1986 yılbaşı gecesi yaşanan fabrika yangınındaki kilitli doğu kapısının tüm suçunu bu gece Edward'ın üzerine yıkmaya hazırlanıyordu."
             devin "Bu, mirasla ilgili kişisel bir not değil — doğrudan bir tehdit. Katil için bundan daha keskin bir motivasyon olamaz."
             $ add_clue("mektup")
         else:
-            devin "Aaron'ın Edward'a hitaben yazdığı yarım mektup: 1986'daki kilitli kapının tüm suçunu Edward'a yıkacağını açıkça yazmış."
+            devin "Çalışma masasında bulunan, Aaron'ın Edward'a hitaben yazdığı yarım mektup: 1986'daki kilitli kapının tüm suçunu Edward'a yıkacağını açıkça yazmış."
 
     elif cid == "gecit":
         if "gecit" not in collected_clues:
@@ -188,11 +197,11 @@ label inspect_clue(cid):
             $ play_sfx_safe("door_heavy.ogg", volume=0.85)
             $ play_sfx_safe("clue_important.ogg", volume=0.9)
             "Ahşap kapı tek bir gıcırtı bile çıkarmadan kaydı. Menteşeler {b}yeni yağlanmış{/b} — koridoru kullanmadan doğrudan Aaron'ın çalışma odasına çıkıyor."
-            devin "Fenerimi geçidin tozlu zeminine tutuyorum... Taze ayak izleri var. Üstelik izlerden birinin {b}topuğunda eksik bir köşe{/b} seçiliyor — yıpranmış bir ayakkabı topuğuna ait."
-            devin "Ve duvarın gölgesinde, soğuk metal bir parıltı... Geçidin içine bırakılmış bir {b}tabanca{/b}! Namlusu hâlâ barut kokuyor. Cinayet silahı burada!"
+            devin "Geçidin tozunda taze ayak izleri var; izlerden birinin {b}topuğunda belirgin bir eksik köşe{/b} dikkat çekiyor."
+            devin "Köşede bırakılmış soğuk bir {b}tabanca{/b} da duruyor! Namlusu hâlâ barut kokuyor. Cinayet silahı burada!"
             $ add_clue("gecit")
         else:
-            devin "Yeni yağlanmış gizli servis geçidi. İçeride topuğunda eksik köşe bulunan taze bir ayak izi ve bırakılmış cinayet tabancası var."
+            devin "Yeni yağlanmış gizli servis geçidi. Tozda topuğunda eksik köşe bulunan taze bir ayak izi ve köşede bırakılmış soğuk bir tabanca var."
 
     elif cid == "salter":
         if "salter" not in collected_clues:
@@ -221,11 +230,11 @@ label final_confrontation:
 
     $ final_phase = True
 
-    scene bg_salon_bos with dissolve
+    scene bg_salon with dissolve
     $ play_bgm_safe("m3_noir_crime.ogg", fadein=1.0, fadeout=0.8, volume=0.65)
     $ play_ambience_safe("fireplace.ogg", fadein=1.0, fadeout=0.8, volume=0.3)
 
-    "Gece yarısı yaklaşırken yemek salonundaki uzun masanın etrafında beş şüpheli toplanmıştı. Dışarıdaki tipi camları döverken içeride kimse nefes bile almıyordu."
+    "Gece yarısı yaklaşırken salondaki şöminenin ve yılbaşı ağacının etrafında beş şüpheli toplanmıştı. Dışarıdaki tipi camları döverken içeride kimse nefes bile almıyordu."
     "Masanın ortasında gecenin tüm kanıtları diziliydi: Victor'un 1986 vardiya defterinden aldığı sayfa, Aaron'ın iki ayrı mektubu, 22.40'ta durmuş kırık cep saati ve gizli geçitte bulunan tabanca."
 
     devin "Soruşturma bitti. Bu evin duvarları 31 Aralık 1986 yılbaşı gecesinden beri aynı yalanı saklıyor — ama bu gece o yalanı korumak için biri tetiği çekti."

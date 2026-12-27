@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Christmas Mystery: The Last Night — 16-bit Pixel Art Asset Generator
+Christmas Mystery: The Last Midnight — 16-bit Pixel Art Asset Generator
 Saf Python (yalnizca standart kutuphane: math, os, random, struct, zlib).
 Harici kutuphane (PIL/Pillow vb.) gerektirmez.
 

@@ -1,4 +1,4 @@
-## Christmas Mystery: The Last Night — Standart Ren'Py 8 Ekranları
+## Christmas Mystery: The Last Midnight — Standart Ren'Py 8 Ekranları
 ## Tema: Koyu Gece Laciverti (#0C1222), Antik Altın Çift Çerçeve (#C89B54 / #F0C97A), Bordo (#7A1E32)
 ## Tüm görsel kutular saf Solid/renkli stiller ile oluşturulmuştur (harici arayüz görseli yok).
 
@@ -476,7 +476,7 @@ screen game_menu(title, scroll=None, yinitial=0.0, spacing=0):
                 size 18
                 color "#F0C97A"
                 bold True
-            text _("The Last Night"):
+            text _("The Last Midnight"):
                 size 14
                 color "#A9B4C7"
                 italic True
@@ -881,7 +881,7 @@ screen help():
         add Solid("#26334D") xsize 1.0 ysize 1
 
         label _("Nasıl Oynanır?")
-        text _("Salon, Kütüphane ve Bahçe arasında geçiş yaparak odalardaki 5 temel kanıtı toplayın. Sağ üstten şüphelileri sorgulayın ve alt envanter çubuğundan kanıtlarınızı inceleyin. 5 kanıt tamamlandığında 'Suçla!' butonundan katili açıklayın."):
+        text _("Salon, Çalışma Odası, Kütüphane ve Bahçe arasında geçiş yaparak 5 temel kanıtı toplayın. Sağ panelden veya 'E' tuşuyla 5 şüpheliyi sorgulayın, sol envanter kulesinden kanıtlarınızı inceleyin. 5 kanıt ve 5 sorgu tamamlandığında 'Suçla!' butonundan katili açıklayın."):
             size 18
             color "#E8DFD1"
             line_spacing 5

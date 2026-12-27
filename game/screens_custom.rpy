@@ -1,4 +1,4 @@
-## Christmas Mystery: The Last Night — Özel Dedektiflik Ekranları
+## Christmas Mystery: The Last Midnight — Özel Dedektiflik Ekranları
 ## Yeni Oda Keşif Konsepti: Sol Dikey Envanter Kulesi, Sağ Dikey Oda & Soruşturma Kartı,
 ## Sol Üst Kar Taneli ANA GÖREV, Üst Orta Malikâne Arması, Sağ Üst Hilal Saat,
 ## Alt Sol Büyüteçli İpucu Kutusu ve Alt Sağ Tıklanabilir Kısayol Çubuğu
@@ -16,7 +16,7 @@ screen room_exploration():
     on "show" action Function(stop_skipping)
     $ room_info = ROOMS.get(current_room, ROOMS["salon"])
     $ hotspots = ROOM_HOTSPOTS.get(current_room, [])
-    $ can_accuse_now = (len(collected_clues) >= 5)
+    $ can_accuse_now = (len(collected_clues) >= 5 and len(questioned_suspects) >= 5)
 
     ## SOL ÜST KART: ANA GÖREV (Kar Tanesi İkonlu)
     frame:
@@ -213,7 +213,7 @@ screen room_exploration():
                 background Solid("#141524EC")
 
                 vbox:
-                    spacing 8
+                    spacing 6
                     xfill True
 
                     ## Konum başlığı
@@ -229,30 +229,35 @@ screen room_exploration():
 
                     add Solid("#6A1D2B") xsize 1.0 ysize 1
 
-                    ## 3 Oda Geçiş Butonu (Dikey)
-                    for rid in ROOM_ORDER:
-                        $ rdata = ROOMS[rid]
-                        $ is_active = (rid == current_room)
-                        button:
-                            action [Function(play_sfx_safe, "ui_click.ogg", 0.5), Return(("room", rid))]
-                            sensitive (not is_active)
-                            xfill True
-                            padding (10, 9)
-                            idle_background Solid("#1C1E33")
-                            hover_background Solid("#2B2F4D")
-                            insensitive_background Solid("#6A1D2B")
+                    ## 4 Oda Geçiş Butonu (Dikey — taşmadan temiz 38px)
+                    vbox:
+                        spacing 5
+                        xfill True
 
-                            hbox:
-                                spacing 10
-                                yalign 0.5
-                                add rdata["icon"] yalign 0.5
-                                text rdata["short_name"]:
-                                    size 15
-                                    bold is_active
-                                    idle_color "#E2E6F2"
-                                    hover_color "#F0C97A"
-                                    insensitive_color "#F0C97A"
+                        for rid in ROOM_ORDER:
+                            $ rdata = ROOMS[rid]
+                            $ is_active = (rid == current_room)
+                            button:
+                                action [Function(play_sfx_safe, "ui_click.ogg", 0.5), Return(("room", rid))]
+                                sensitive (not is_active)
+                                xfill True
+                                ysize 38
+                                padding (10, 6)
+                                idle_background Solid("#1C1E33")
+                                hover_background Solid("#2B2F4D")
+                                insensitive_background Solid("#6A1D2B")
+
+                                hbox:
+                                    spacing 9
                                     yalign 0.5
+                                    add rdata["icon"] yalign 0.5
+                                    text rdata["short_name"]:
+                                        size 14
+                                        bold is_active
+                                        idle_color "#E2E6F2"
+                                        hover_color "#F0C97A"
+                                        insensitive_color "#F0C97A"
+                                        yalign 0.5
 
                     add Solid("#C89B6E") xsize 1.0 ysize 1
 
@@ -260,7 +265,7 @@ screen room_exploration():
                     button:
                         action [Function(play_sfx_safe, "ui_click.ogg", 0.5), Return(("screen", "suspects"))]
                         xfill True
-                        padding (12, 10)
+                        padding (12, 9)
                         idle_background Solid("#1E223A")
                         hover_background Solid("#32385C")
 
@@ -274,7 +279,7 @@ screen room_exploration():
                     button:
                         action [Function(play_sfx_safe, "ui_click.ogg", 0.5), Return(("screen", "accuse"))]
                         xfill True
-                        padding (12, 10)
+                        padding (12, 9)
                         idle_background (Solid("#7A1E32") if can_accuse_now else Solid("#3E1A26"))
                         hover_background Solid("#9E2842")
 
@@ -284,9 +289,15 @@ screen room_exploration():
                                 bold True
                                 xalign 0.5
                                 color "#F0C97A"
-                        else:
+                        elif len(collected_clues) < 5:
                             text "Suçla! ({}/5)".format(len(collected_clues)):
                                 size 15
+                                bold True
+                                xalign 0.5
+                                color "#E5C59A"
+                        else:
+                            text "Suçla! (Sorgu {}/5)".format(len(questioned_suspects)):
+                                size 14
                                 bold True
                                 xalign 0.5
                                 color "#E5C59A"
@@ -354,8 +365,8 @@ screen room_exploration():
     ## OPSİYONEL HATIRA HOTSPOT'U: THOMAS'IN SÜSÜ (1986) — YALNIZCA SALONDA
     if current_room == "salon":
         vbox:
-            xpos 670
-            ypos 255
+            xpos 310
+            ypos 370
             anchor (0.5, 0.5)
             spacing 2
 
@@ -375,7 +386,7 @@ screen room_exploration():
 
                         vbox:
                             spacing 2
-                            text _("Thomas'ın Süsü (1986)"):
+                            text _("✦ Thomas'ın Süsü (1986)"):
                                 size 14
                                 bold True
                                 color "#F4EFE6"
@@ -894,14 +905,14 @@ screen suspects_screen():
 
 ################################################################################
 ## 4. Nihai Suçlama Ekranı (accusation_screen)
-## Bölüm 7 kuralı: 5/5 kanıt toplanmadan kilitli; onaylanan şüphelinin id'sini veya "cancel" döndürür.
+## Kural: 5/5 kanıt VE 5/5 sorgu tamamlanmadan kilitli; onaylanan şüphelinin id'sini veya "cancel" döndürür.
 ################################################################################
 
 screen accusation_screen():
     modal True
     zorder 120
 
-    $ can_accuse = (len(collected_clues) >= 5)
+    $ can_accuse = (len(collected_clues) >= 5 and len(questioned_suspects) >= 5)
 
     add Solid("#09040AD9")
 
@@ -956,14 +967,14 @@ screen accusation_screen():
                             text_size 18
                             text_color "#F4EFE6"
 
-                    ## Bölüm 7 Kuralı: 5/5 Temel Kanıt Toplanmadan Suçlama Kilitli
+                    ## Kural: 5/5 Kanıt + 5/5 Sorgu Tamamlanmadan Suçlama Kilitli
                     if not can_accuse:
                         frame:
                             xfill True
                             padding (14, 9)
                             background Solid("#6A1D2BEE")
 
-                            text "⚠ Tüm temel kanıtlar toplanmadan son suçlama yapılamaz ({}/5). Odaları incelemeye devam et.".format(len(collected_clues)):
+                            text "⚠ Son suçlama için 5 kanıtı topla ({}/5) ve 5 şüpheliyi de sorgula ({}/5).".format(len(collected_clues), len(questioned_suspects)):
                                 size 15
                                 bold True
                                 color "#F0C97A"
@@ -974,7 +985,7 @@ screen accusation_screen():
                             padding (14, 9)
                             background Solid("#1B3328EE")
 
-                            text _("✓ Tüm temel kanıtlar toplandı (5/5). Suçlamak istediğiniz şüpheliye tıklayın."):
+                            text _("✓ 5 kanıt ve 5 sorgu tamamlandı. Suçlamak istediğiniz şüpheliye tıklayın."):
                                 size 15
                                 bold True
                                 color "#8FD19E"
@@ -1047,7 +1058,7 @@ screen accusation_screen():
                                             if can_accuse:
                                                 text _("SUÇLA") xalign 0.5 size 15 bold True color "#F0C97A"
                                             else:
-                                                text "KİLİTLİ ({}/5)".format(len(collected_clues)) xalign 0.5 size 14 bold True color "#7A8499"
+                                                text "KİLİTLİ ({}/5 • {}/5)".format(len(collected_clues), len(questioned_suspects)) xalign 0.5 size 13 bold True color "#7A8499"
 
                     ## Alt Vazgeç Butonu
                     hbox:

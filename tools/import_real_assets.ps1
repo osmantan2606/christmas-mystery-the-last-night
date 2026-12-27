@@ -5,6 +5,7 @@
 param(
     [string]$SrcDir1 = "C:\Users\osman\.gemini\antigravity\brain\e4359a18-1e45-4460-82d3-a5f7a3e2e58c\scratch\real_assets",
     [string]$SrcDir2 = "C:\Users\osman\.gemini\antigravity\brain\e4359a18-1e45-4460-82d3-a5f7a3e2e58c\scratch\real_assets2",
+    [string]$SrcDir3 = "C:\Users\osman\.gemini\antigravity\brain\e4359a18-1e45-4460-82d3-a5f7a3e2e58c\scratch\real_assets3",
     [string]$GameImgDir = "C:\Users\osman\.gemini\antigravity\scratch\ChristmasMystery\game\images"
 )
 
@@ -251,4 +252,43 @@ foreach ($item in $newChars) {
     $dp = Join-Path $charOut $item.Dst
     Copy-Item $sp $dp -Force
     Write-Output "Imported CHAR: $($item.Dst) (native transparent RGBA PNG)"
+}
+
+# 4. Split study room (with Aaron's body) into bg_calisma.png and use clean bg_salon_bos.png temporarily as bg_salon.png
+$calismaSrc = Join-Path $SrcDir1 "bg_salon.jpg"
+$calismaDst = Join-Path $bgOut "bg_calisma.png"
+if (Test-Path $calismaSrc) {
+    [RealAssetImporter]::ResizeBackground($calismaSrc, $calismaDst, 1280, 720)
+    Write-Output "Imported BG:   bg_calisma.png (1280x720 study with Aaron's body)"
+} elseif (Test-Path (Join-Path $bgOut "bg_salon.png")) {
+    Copy-Item (Join-Path $bgOut "bg_salon.png") $calismaDst -Force
+    Write-Output "Copied BG:     bg_calisma.png (from previous bg_salon.png)"
+}
+$salonYeniSrc = Join-Path $SrcDir3 "salon_yeni.jpg"
+if (Test-Path $salonYeniSrc) {
+    [RealAssetImporter]::ResizeBackground($salonYeniSrc, (Join-Path $bgOut "bg_salon.png"), 1280, 720)
+    Write-Output "Imported BG:   bg_salon.png (1280x720 real living room with Christmas tree & fireplace)"
+} elseif (Test-Path (Join-Path $bgOut "bg_salon_bos.png")) {
+    Copy-Item (Join-Path $bgOut "bg_salon_bos.png") (Join-Path $bgOut "bg_salon.png") -Force
+    Write-Output "Updated BG:    bg_salon.png (fallback clean room)"
+}
+
+# 6. Import updated transparent Edward with silver key ring (720x960 RGBA)
+$edwardKeysSrc = Join-Path $SrcDir3 "edward_keys.png"
+if (Test-Path $edwardKeysSrc) {
+    Copy-Item $edwardKeysSrc (Join-Path $charOut "char_edward.png") -Force
+    Write-Output "Imported CHAR: char_edward.png (updated transparent RGBA with silver key ring)"
+}
+
+# 5. Import 2 new final screens (1280x720 PNG)
+$newFinals = @(
+    @{ Src = (Join-Path $SrcDir3 "final_dogru_v2.jpg");  Dst = "bg_final_dogru.png" },
+    @{ Src = (Join-Path $SrcDir3 "final_yanlis_v2.jpg"); Dst = "bg_final_yanlis.png" }
+)
+foreach ($item in $newFinals) {
+    if (Test-Path $item.Src) {
+        $dp = Join-Path $bgOut $item.Dst
+        [RealAssetImporter]::ResizeBackground($item.Src, $dp, 1280, 720)
+        Write-Output "Imported BG:   $($item.Dst) (1280x720 new final art)"
+    }
 }

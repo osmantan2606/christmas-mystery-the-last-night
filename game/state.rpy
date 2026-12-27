@@ -1,4 +1,4 @@
-## Christmas Mystery: The Last Night — Oyun Durumu, Varlıklar ve Ses Yardımcıları
+## Christmas Mystery: The Last Midnight — Oyun Durumu, Varlıklar ve Ses Yardımcıları
 
 ################################################################################
 ## Karakterler (SideImage bağlı — konuşan karakter sol sohbet çerçevesinde görünür)
@@ -21,6 +21,7 @@ image bg_menu = Transform("images/bg/bg_menu.png", size=(1280, 720), nearest=Tru
 image bg_giris = Transform("images/bg/bg_giris.png", size=(1280, 720), nearest=True)
 image bg_salon = Transform("images/bg/bg_salon.png", size=(1280, 720), nearest=True)
 image bg_salon_bos = Transform("images/bg/bg_salon_bos.png", size=(1280, 720), nearest=True)
+image bg_calisma = Transform("images/bg/bg_calisma.png", size=(1280, 720), nearest=True)
 image bg_kutuphane = Transform("images/bg/bg_kutuphane.png", size=(1280, 720), nearest=True)
 image bg_bahce = Transform("images/bg/bg_bahce.png", size=(1280, 720), nearest=True)
 image bg_final_dogru = Transform("images/bg/bg_final_dogru.png", size=(1280, 720), nearest=True)
@@ -56,6 +57,7 @@ image ui_mansion_crest = Transform("images/ui/icon_mansion_crest.png", nearest=T
 image ui_magnifier = Transform("images/ui/icon_magnifier.png", nearest=True)
 image ui_pin = Transform("images/ui/icon_pin.png", nearest=True)
 image ui_sofa = Transform("images/ui/icon_sofa.png", nearest=True)
+image ui_desk = Transform("images/ui/icon_desk.png", nearest=True)
 image ui_book = Transform("images/ui/icon_book.png", nearest=True)
 image ui_tree = Transform("images/ui/icon_tree.png", nearest=True)
 
@@ -82,18 +84,28 @@ init python:
     ## Sound Design Pack uyumlu ayrı ambiyans kanalı (bağımsız ses sürgüsü destekli)
     renpy.music.register_channel("ambience", mixer="ambience", loop=True)
 
-    ROOM_ORDER = ["salon", "kutuphane", "bahce"]
+    ROOM_ORDER = ["salon", "calisma", "kutuphane", "bahce"]
 
     ROOMS = {
         "salon": {
             "id": "salon",
-            "name": "Salon — Çalışma Alanı",
+            "name": "Salon",
             "short_name": "Salon",
             "icon": "ui_sofa",
             "bg": "bg_salon",
             "ambience": "fireplace.ogg",
             "footstep": "footstep_wood.ogg",
-            "hint": "Çalışma alanında kırık cep saati, kapı kolunda kırmızı iplik ve yılbaşı ağacında eski bir süs dikkat çekiyor.",
+            "hint": "Şömine ateşi ve süslenmiş yılbaşı ağacı salonu aydınlatıyor. Ağaçtaki eski fotoğraflı süs dikkat çekiyor.",
+        },
+        "calisma": {
+            "id": "calisma",
+            "name": "Çalışma Odası",
+            "short_name": "Çalışma Odası",
+            "icon": "ui_desk",
+            "bg": "bg_calisma",
+            "ambience": "clock_ticking.ogg",
+            "footstep": "footstep_wood.ogg",
+            "hint": "Aaron'ın cesedi masanın başında. Yerde kırık cep saati, kapı kolunda kırmızı iplik ve masada yarım bir mektup var.",
         },
         "kutuphane": {
             "id": "kutuphane",
@@ -103,7 +115,7 @@ init python:
             "bg": "bg_kutuphane",
             "ambience": "clock_ticking.ogg",
             "footstep": "footstep_carpet.ogg",
-            "hint": "Çalışma odasından kalan yarım mektubu ve kitaplık arkasındaki gizli servis geçidini inceleyin.",
+            "hint": "Yüksek kitaplık raflarının ve merdivenlerin arasında gizli bir servis geçidi izi göze çarpıyor.",
         },
         "bahce": {
             "id": "bahce",
@@ -113,7 +125,7 @@ init python:
             "bg": "bg_bahce",
             "ambience": "blizzard_muffled.ogg",
             "footstep": "footstep_metal.ogg",
-            "hint": "Kar fırtınasının altında jeneratör sigortası ve seradan uzanan çamurlu ayak izleri var.",
+            "hint": "Karlı dış yolda ayak izleri, iç sera çıkışı ve jeneratör sigorta kutusu bulunuyor.",
         },
     }
 
@@ -122,8 +134,8 @@ init python:
     CLUES = {
         "saat": {
             "title": "Kırık Cep Saati",
-            "room": "salon",
-            "room_name": "Salon — Çalışma Alanı",
+            "room": "calisma",
+            "room_name": "Çalışma Odası",
             "image": "clue_saat",
             "short_desc": "Tam 22.40'ta durmuş, camı çatlamış altın cep saati.",
             "detail_desc": (
@@ -135,27 +147,26 @@ init python:
         },
         "iplik": {
             "title": "Kırmızı İplik",
-            "room": "salon",
-            "room_name": "Salon — Çalışma Alanı",
+            "room": "calisma",
+            "room_name": "Çalışma Odası",
             "image": "clue_iplik",
-            "short_desc": "Çalışma odası kapı koluna takılmış kırmızı atkı ipliği.",
+            "short_desc": "Çalışma odası kapı koluna takılmış koyu kırmızı yün iplik.",
             "detail_desc": (
                 "Çalışma odasının kapı koluna takılı kalmış ince dokulu kırmızı bir "
-                "yün iplik parçası. Eleanor Northcutt'ın atkısıyla aynı renk ve "
-                "dokuda; Eleanor'un saat 22.12 civarında odaya girdiğini gösteriyor."
+                "yün iplik parçası. Birinin olaydan önce telaşla bu kapıdan geçtiğine "
+                "işaret ediyor."
             ),
         },
         "mektup": {
             "title": "Yarım Kalmış Mektup",
-            "room": "kutuphane",
-            "room_name": "Kütüphane",
+            "room": "calisma",
+            "room_name": "Çalışma Odası",
             "image": "clue_mektup",
-            "short_desc": "Aaron'ın Edward'a hitaben yazdığı yarım kalmış mektup.",
+            "short_desc": "Çalışma masasında bulunan, Aaron'ın el yazısıyla yarım mektup.",
             "detail_desc": (
-                "Çalışma odasında bulunan, Edward'a hitaben yazılmış yarım mektup: "
-                "\"Bu gece o kapının hesabını vereceksin. Her şeyi anlatacağım. Eğer "
-                "susarsan, bütün emirleri kendi başına verdiğini söyleyeceğim.\" "
-                "(Eleanor'un aldığı kişisel miras mektubuyla karıştırılmamalıdır.)"
+                "Çalışma odasındaki masada bulunan, Edward'a hitaben yazılmış yarım "
+                "mektup: \"Bu gece o kapının hesabını vereceksin. Her şeyi anlatacağım. "
+                "Eğer susarsan, bütün emirleri kendi başına verdiğini söyleyeceğim.\""
             ),
         },
         "gecit": {
@@ -163,12 +174,12 @@ init python:
             "room": "kutuphane",
             "room_name": "Kütüphane",
             "image": "clue_gecit",
-            "short_desc": "Kitaplık arkasındaki servis geçidi, eksik topuklu iz ve tabanca.",
+            "short_desc": "Kitaplık arkasındaki yeni yağlanmış servis geçidi, eksik topuklu iz ve tabanca.",
             "detail_desc": (
                 "Kitaplığın arkasındaki yeni yağlanmış servis geçidi doğrudan çalışma "
-                "odasına açılıyor. Tozdaki taze ayak izlerinden birinin topuğunda eksik "
-                "bir köşe var (Edward'ın yıpranmış topuğuyla örtüşür); ayrıca geçitte "
-                "bırakılmış bir tabanca bulundu."
+                "odasına açılıyor. Tozdaki taze ayak izlerinden birinin topuğunda belirgin "
+                "bir eksik köşe var; yakın zamanda birinin buradan çalışma odasına geçtiğini "
+                "ve geçitte bir tabanca bıraktığını gösteriyor."
             ),
         },
         "salter": {
@@ -176,11 +187,11 @@ init python:
             "room": "bahce",
             "room_name": "Bahçe — Sera ve Jeneratör",
             "image": "clue_salter",
-            "short_desc": "Elle çıkarılıp takılmış sigorta, eksik topuklu iz ve sera çamuru.",
+            "short_desc": "Elle çıkarılıp takılmış sigorta ve çamurlu ayak izleri.",
             "detail_desc": (
                 "Jeneratör sigortası fırtınadan atmamış; kasıtlı olarak elle çıkarılıp "
-                "yeniden takılmış. Zeminde topuğunda eksik köşe bulunan izler ve seradan "
-                "gelen çamurlu ayak izleri, o geceki hareketleri ele veriyor."
+                "yeniden takılmış. Dış yol ve iç sera çevresinde topuğunda eksik köşe "
+                "bulunan izler ile taze çamurlu ayak izleri seçiliyor."
             ),
         },
     }
@@ -193,7 +204,7 @@ init python:
             "age": 48,
             "role": "Malikâne Uşağı",
             "image": "char_edward",
-            "summary": "12 yıldır bu evde hizmet ediyor; kemerinde büyük gümüş halkada anahtarlar taşır. 22.40 kesintisinde jeneratörde olduğunu söylüyor.",
+            "summary": "On iki yıldır malikânede hizmet ediyor. Evin tüm düzenini ve günlük işleyişini sessizce yürütür.",
             "label": "interrogate_edward",
         },
         "eleanor": {
@@ -201,15 +212,15 @@ init python:
             "age": 26,
             "role": "Ailenin Mirasçısı",
             "image": "char_eleanor",
-            "summary": "Aaron'ın yeğeni ve mirasçısı. 22.12 civarında çalışma odasına girip kendisine yazılan kişisel miras mektubunu aldı.",
+            "summary": "Aaron'ın yeğeni ve ailenin genç mirasçısı. Yılbaşı daveti boyunca gergin ve mesafeli duruyor.",
             "label": "interrogate_eleanor",
         },
         "victor": {
             "name": "Victor",
             "age": 42,
-            "role": "Daniel'in Küçük Kardeşi",
+            "role": "Davetli Misafir",
             "image": "char_victor",
-            "summary": "1986 yangınının suçu ağabeyi Daniel'e yıkılmıştı. Gerçeği kanıtlayacak vardiya sayfasının peşinde malikâneye geldi.",
+            "summary": "Aaron'ın eski tanıdığı. Yıllar sonra bu geceki yılbaşı yemeği için malikâneye davet edilmiş.",
             "label": "interrogate_victor",
         },
         "samuel": {
@@ -217,7 +228,7 @@ init python:
             "age": 51,
             "role": "Aile Doktoru",
             "image": "char_samuel",
-            "summary": "Aaron'ı 22.20'de canlı gören son kişi. 1986'daki tartışmalı fabrika yangını raporunun altında imzası var.",
+            "summary": "Northcutt ailesinin uzun yıllardır tanıdığı doktoru. Olaydan sonra cesedi kontrol eden kişi.",
             "label": "interrogate_samuel",
         },
         "margaret": {
@@ -225,19 +236,20 @@ init python:
             "age": 59,
             "role": "Malikâne Hizmetçisi",
             "image": "char_margaret",
-            "summary": "1986 yangınında oğlu Thomas'ı kaybetti. 22.40 civarında kütüphane tarafından tanıdık gümüş anahtar sesi duydu.",
+            "summary": "Uzun yıllardır malikânede çalışan emektar hizmetçi. Cesedi bulup polise haber veren kişi.",
             "label": "interrogate_margaret",
         },
     }
 
     ROOM_HOTSPOTS = {
-        "salon": [
-            {"clue_id": "iplik", "x": 345, "y": 400},
-            {"clue_id": "saat", "x": 495, "y": 540},
+        "salon": [],
+        "calisma": [
+            {"clue_id": "iplik", "x": 330, "y": 395},
+            {"clue_id": "saat", "x": 455, "y": 545},
+            {"clue_id": "mektup", "x": 650, "y": 455},
         ],
         "kutuphane": [
-            {"clue_id": "mektup", "x": 565, "y": 490},
-            {"clue_id": "gecit", "x": 870, "y": 360},
+            {"clue_id": "gecit", "x": 870, "y": 370},
         ],
         "bahce": [
             {"clue_id": "salter", "x": 430, "y": 495},
@@ -261,7 +273,9 @@ init python:
     def get_main_objective():
         if len(store.collected_clues) < 5:
             return "Malikâneyi incele ve kanıtları topla ({}/5)".format(len(store.collected_clues))
-        return "Kanıtlar tamam! Yemek salonunda katili açıkla."
+        if len(store.questioned_suspects) < 5:
+            return "Tüm şüphelilerin ifadesini al ({}/5)".format(len(store.questioned_suspects))
+        return "Soruşturma tamam! Salonda katili açıkla."
 
     ## Güvenli Ses Çözümleyici (.ogg / .wav / .mp3 otomatik) ve Ses Fonksiyonları
     def resolve_audio_path(subdir, filename):

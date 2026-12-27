@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Christmas Mystery: The Last Night — UI Pixel-Art Icon Generator
+Christmas Mystery: The Last Midnight — UI Pixel-Art Icon Generator
 Saf Python (zlib, struct, os). Harici kutuphane gerektirmez.
-game/images/ui/ altina 8 adet seffaf RGBA pixel-art UI ikonu uretir.
+game/images/ui/ altina 9 adet seffaf RGBA pixel-art UI ikonu uretir.
 """
 
 import os
@@ -349,6 +349,24 @@ def gen_icon_tree():
     g.save_png(os.path.join(UI_DIR, "icon_tree.png"), scale=2)
 
 
+def gen_icon_desk():
+    """22x18 (11x9 -> 2x) calisma odasi masa + tuy kalem/lamba ikonu."""
+    g = PixelGrid(11, 9)
+    pat = [
+        "........H..",
+        ".......HC..",
+        "..HH..HC...",
+        ".HHHHHHHHH.",
+        ".DCCCCCCCD.",
+        ".DCHDDDHCD.",
+        ".DCC...CCD.",
+        ".DD.....DD.",
+        "...........",
+    ]
+    g.draw_pattern(pat, {"D": CREAM_D, "C": CREAM_M, "H": CREAM_H})
+    g.save_png(os.path.join(UI_DIR, "icon_desk.png"), scale=2)
+
+
 def main():
     gen_icon_snowflake()
     gen_icon_moon()
@@ -356,9 +374,10 @@ def main():
     gen_icon_magnifier()
     gen_icon_pin()
     gen_icon_sofa()
+    gen_icon_desk()
     gen_icon_book()
     gen_icon_tree()
-    print("All 8 UI pixel-art icons generated successfully.")
+    print("All 9 UI pixel-art icons generated successfully.")
 
 
 if __name__ == "__main__":

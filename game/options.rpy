@@ -1,6 +1,6 @@
-## Christmas Mystery: The Last Night — Proje Ayarları (Ren'Py 8.x)
+## Christmas Mystery: The Last Midnight — Proje Ayarları (Ren'Py 8.x)
 
-define config.name = _("Christmas Mystery: The Last Night")
+define config.name = _("Christmas Mystery: The Last Midnight")
 define gui.show_name = True
 define config.version = "1.0"
 

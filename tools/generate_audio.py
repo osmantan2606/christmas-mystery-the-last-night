@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Christmas Mystery: The Last Night — Sound Design Pack Audio Generator
+Christmas Mystery: The Last Midnight — Sound Design Pack Audio Generator
 Saf Python (array, math, os, random, struct, wave). Harici kutuphane gerektirmez.
 
 22050 Hz 16-bit PCM .wav olarak Sound Design Pack'teki 23 ses dosyasinin tamamini uretir:
