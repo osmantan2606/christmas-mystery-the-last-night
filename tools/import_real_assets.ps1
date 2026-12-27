@@ -254,15 +254,15 @@ foreach ($item in $newChars) {
     Write-Output "Imported CHAR: $($item.Dst) (native transparent RGBA PNG)"
 }
 
-# 4. Split study room (with Aaron's body) into bg_calisma.png and use clean bg_salon_bos.png temporarily as bg_salon.png
-$calismaSrc = Join-Path $SrcDir1 "bg_salon.jpg"
+# 4. Import updated study room (with bullet wound on Aaron's chest) into bg_calisma.png
+$calismaSrc = Join-Path $SrcDir3 "calisma_yeni.jpg"
+if (-not (Test-Path $calismaSrc)) {
+    $calismaSrc = Join-Path $SrcDir1 "bg_salon.jpg"
+}
 $calismaDst = Join-Path $bgOut "bg_calisma.png"
 if (Test-Path $calismaSrc) {
     [RealAssetImporter]::ResizeBackground($calismaSrc, $calismaDst, 1280, 720)
-    Write-Output "Imported BG:   bg_calisma.png (1280x720 study with Aaron's body)"
-} elseif (Test-Path (Join-Path $bgOut "bg_salon.png")) {
-    Copy-Item (Join-Path $bgOut "bg_salon.png") $calismaDst -Force
-    Write-Output "Copied BG:     bg_calisma.png (from previous bg_salon.png)"
+    Write-Output "Imported BG:   bg_calisma.png (1280x720 updated study with Aaron's body & bullet wound)"
 }
 $salonYeniSrc = Join-Path $SrcDir3 "salon_yeni.jpg"
 if (Test-Path $salonYeniSrc) {
