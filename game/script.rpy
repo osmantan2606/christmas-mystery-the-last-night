@@ -299,7 +299,7 @@ label final_confrontation:
         "Margaret buz tutmuş pencerenin önünde, avucunda oğlu Thomas'ın solmuş fotoğrafıyla duruyordu."
         margaret "Ben yalnızca Thomas'ın adının bir yalanın içinde kaybolmamasını istedim. Gerçeği artık herkes bilsin."
 
-        "{b}DOĞRU FİNAL — THE LAST CONFESSION{/b}\n\n{color=#F0C97A}CASE SOLVED — THE TRUTH NEVER DIES.{/color}"
+        "{b}DOĞRU FİNAL — SON İTİRAF{/b}\n\n{color=#F0C97A}VAKA ÇÖZÜLDÜ — GERÇEK ASLA ÖLMEZ.{/color}"
 
         # SON SÖZ (Yalnızca Doğru Final'den sonra — Güncel PDF Revizyonu)
         "{b}SON SÖZ{/b}\n\nBu evde herkes geçmişinin bir parçasıyla yüzleşti. Eleanor kendi çıkarını, Victor ağabeyinin adını, Samuel kariyerini, Margaret oğlunun hatırasını korumaya çalıştı. Edward ise kendi sorumluluğundan kaçtı."
@@ -329,7 +329,7 @@ label final_confrontation:
         edward "On iki yıl boyunca sustum... Bu gece de kimse gerçeği duymadı."
         edward "Mutlu yıllar..."
 
-        "{b}YANLIŞ FİNAL — THE WRONG MAN{/b}\n\n{color=#E07A8C}CASE FAILED — SOME LIES SURVIVE FOREVER.{/color}"
+        "{b}YANLIŞ FİNAL — YANLIŞ ADAM{/b}\n\n{color=#E07A8C}VAKA ÇÖZÜLEMEDİ — BAZI YALANLAR SONSUZA DEK YAŞAR.{/color}"
 
     elif accused_suspect == "eleanor":
         # ------------------------------------------------------------------
@@ -350,7 +350,7 @@ label final_confrontation:
 
         "Gece ilerlediğinde Edward kütüphanedeki kilitli belge bölmesini açtı. Aaron'ın 1986 yangınına dair gerçek emirlerini çıkarıp tek tek yok etti."
 
-        "{b}YANLIŞ FİNAL — THE HEIRESS{/b}\n\n{color=#E07A8C}CASE FAILED — THE WRONG HEIRESS.{/color}"
+        "{b}YANLIŞ FİNAL — MİRASÇI{/b}\n\n{color=#E07A8C}VAKA ÇÖZÜLEMEDİ — YANLIŞ MİRASÇI.{/color}"
 
     elif accused_suspect == "samuel":
         # ------------------------------------------------------------------
@@ -372,7 +372,7 @@ label final_confrontation:
 
         "Malikâne boşaldığında Edward, kütüphanedeki gizli bölmeden çıkardığı 1986 kayıtlarını şöminenin kor ateşine bıraktı. Küller bacadan kar fırtınasına karıştı."
 
-        "{b}YANLIŞ FİNAL — THE FALSE WITNESS{/b}\n\n{color=#E07A8C}CASE FAILED — THE WRONG WITNESS.{/color}"
+        "{b}YANLIŞ FİNAL — YANLIŞ TANIK{/b}\n\n{color=#E07A8C}VAKA ÇÖZÜLEMEDİ — YANLIŞ TANIK.{/color}"
 
     elif accused_suspect == "margaret":
         # ------------------------------------------------------------------
@@ -393,7 +393,7 @@ label final_confrontation:
 
         "Gece derinleştiğinde Edward kütüphanedeki belge bölmesinin kapağını kapattı ve kemerindeki gümüş halkalı anahtarıyla kilidi yavaşça çevirdi. Gerçek bir kez daha karanlığa gömüldü."
 
-        "{b}YANLIŞ FİNAL — THE SILENT WITNESS{/b}\n\n{color=#E07A8C}CASE FAILED — THE SILENT WITNESS.{/color}"
+        "{b}YANLIŞ FİNAL — SESSİZ TANIK{/b}\n\n{color=#E07A8C}VAKA ÇÖZÜLEMEDİ — SESSİZ TANIK.{/color}"
 
     else:
         $ accused_suspect = None

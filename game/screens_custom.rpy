@@ -1011,7 +1011,7 @@ screen accusation_screen():
                         for sid in SUSPECT_ORDER:
                             $ sdata = SUSPECTS[sid]
                             $ is_done = (sid in questioned_suspects)
-                            $ confirm_msg = "Katilin " + sdata["name"] + " olduğundan emin misiniz?\n\nHerkes yemek salonunda toplanacak ve nihai yüzleşme başlayacaktır."
+                            $ confirm_msg = "Katilin " + sdata["name"] + " olduğundan emin misiniz?\n\nHerkes salonda toplanacak ve nihai yüzleşme başlayacaktır."
 
                             button:
                                 action [

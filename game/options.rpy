@@ -2,7 +2,7 @@
 
 define config.name = _("Christmas Mystery: The Last Midnight")
 define gui.show_name = True
-define config.version = "1.0"
+define config.version = "1.1.0"
 
 define gui.about = _p("""
 31 Aralık 1998, saat 23:00. Kar fırtınasının kopardığı Northcutt Malikânesi'nde
